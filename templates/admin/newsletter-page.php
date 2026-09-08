@@ -211,6 +211,16 @@ $status = isset( $_GET['newsletter_status'] )
 
         <tr>
             <th scope="row">
+                Event
+            </th>
+
+            <td>
+                Latest published event
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">
                 From
             </th>
 
