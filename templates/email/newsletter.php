@@ -410,6 +410,222 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
 
                 <?php endforeach; ?>
 
+                <?php if ( ! empty( $event ) ) : ?>
+                    <!-- ACCENT LINE -->
+                <tr>
+                    <td
+                        align="center"
+                        style="
+                            padding: 0 24px 36px;
+                        "
+                    >
+                        <table
+                            role="presentation"
+                            width="90"
+                            cellpadding="0"
+                            cellspacing="0"
+                            border="0"
+                            style="
+                                width: 90px;
+                                border-collapse: collapse;
+                            "
+                        >
+                            <tr>
+                                <td
+                                    style="
+                                        height: 2px;
+                                        background-color: #de9366;
+                                        font-size: 0;
+                                        line-height: 0;
+                                    "
+                                >
+                                    &nbsp;
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- SECTION TITLE -->
+                <tr>
+                    <td
+                        align="center"
+                        style="
+                            padding: 0 24px 32px;
+                        "
+                    >
+                        <h2
+                            style="
+                                margin: 0;
+                                font-size: 20px;
+                                line-height: 1.3;
+                                font-weight: 700;
+                                letter-spacing: 0.12em;
+                                text-transform: uppercase;
+                                color: #111111;
+                            "
+                        >
+                            Le dernier événement
+                        </h2>
+                    </td>
+                </tr>   
+                <tr>
+                        <td
+                            style="
+                                padding: 0 24px 40px;
+                            "
+                        >
+
+                            <table
+                                role="presentation"
+                                width="100%"
+                                cellpadding="0"
+                                cellspacing="0"
+                                border="0"
+                                style="
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                "
+                            >
+
+                                <!-- IMAGE -->
+                                <tr>
+                                    <td
+                                        style="
+                                            padding: 0;
+                                        "
+                                    >
+                                        <a
+                                            href="<?php echo esc_url( $event['url'] ); ?>"
+                                            style="
+                                                display: block;
+                                                text-decoration: none;
+                                            "
+                                        >
+                                            <img
+                                                src="<?php echo esc_url( $event['image'] ); ?>"
+                                                alt="<?php echo esc_attr( $event['title'] ); ?>"
+                                                width="552"
+                                                style="
+                                                    width: 100%;
+                                                    max-width: 552px;
+                                                    height: auto;
+                                                    display: block;
+                                                    border: 0;
+                                                    outline: none;
+                                                    text-decoration: none;
+                                                "
+                                            >
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <!-- EVENT DATE -->
+                                <?php if ( ! empty( $event['date'] ) ) : ?>
+                                    <tr>
+                                        <td
+                                            style="
+                                                padding: 16px 0 8px;
+                                                font-size: 13px;
+                                                line-height: 1.5;
+                                                font-weight: 700;
+                                                color: #de9366;
+                                            "
+                                        >
+                                            <?php
+                                            $event_timestamp = strtotime( $event['date'] );
+
+                                            if ( $event_timestamp ) {
+                                                echo esc_html(
+                                                    wp_date( 'd/m/Y', $event_timestamp )
+                                                );
+                                            }
+                                            ?>
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
+                                <!-- TITLE -->
+                                <tr>
+                                    <td
+                                        style="
+                                            padding: 4px 0 20px;
+                                        "
+                                    >
+                                        <h3
+                                            style="
+                                                margin: 0;
+                                                font-family: Georgia, 'Times New Roman', serif;
+                                                font-size: 26px;
+                                                line-height: 1.25;
+                                                font-weight: 700;
+                                                color: #111111;
+                                            "
+                                        >
+                                            <a
+                                                href="<?php echo esc_url( $event['url'] ); ?>"
+                                                style="
+                                                    color: #111111;
+                                                    text-decoration: none;
+                                                "
+                                            >
+                                                <?php echo esc_html( $event['title'] ); ?>
+                                            </a>
+                                        </h3>
+                                    </td>
+                                </tr>
+
+                                <!-- BUTTON -->
+                                <tr>
+                                    <td
+                                        style="
+                                            padding: 0 0 8px;
+                                        "
+                                    >
+                                        <table
+                                            role="presentation"
+                                            cellpadding="0"
+                                            cellspacing="0"
+                                            border="0"
+                                            style="
+                                                border-collapse: collapse;
+                                            "
+                                        >
+                                            <tr>
+                                                <td
+                                                    bgcolor="#111111"
+                                                    style="
+                                                        background-color: #111111;
+                                                    "
+                                                >
+                                                    <a
+                                                        href="<?php echo esc_url( $event['url'] ); ?>"
+                                                        style="
+                                                            display: inline-block;
+                                                            padding: 12px 18px;
+                                                            color: #ffffff;
+                                                            font-size: 13px;
+                                                            line-height: 1;
+                                                            font-weight: 700;
+                                                            letter-spacing: 0.08em;
+                                                            text-transform: uppercase;
+                                                            text-decoration: none;
+                                                        "
+                                                    >
+                                                        Découvrir l'événement →
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>                 
+
+                <?php endif; ?>
+
                 <!-- FOOTER -->
                 <tr>
                     <td

@@ -16,6 +16,19 @@ class Epicurisme_Newsletter_Posts{
         );
     }
 
+    public function get_latest_event( $limit = 1 ) {
+        return new WP_Query(
+            array(
+                'post_type'      => 'event',
+                'posts_per_page' => $limit,
+                'post_status'    => 'publish',
+                'meta_key'       => '_event_date',
+                'orderby'        => 'meta_value',
+                'order'          => 'DESC',
+            )
+        );
+    }
+
     private function get_post_category($post_id){
         $categories = get_the_category($post_id);
 
@@ -56,6 +69,34 @@ class Epicurisme_Newsletter_Posts{
             );
         }
         return $posts;
+    }
+
+    public function get_newsletter_event() {
+        $query = $this->get_latest_event( 1 );
+
+        if ( empty( $query->posts ) ) {
+            return array();
+        }
+
+        $post = $query->posts[0];
+
+        $image = get_the_post_thumbnail_url( $post->ID, 'large' );
+
+        if ( ! $image ) {
+            $image = EPICURISME_NEWSLETTER_URL
+                . 'assets/images/default-article.webp';
+        }
+
+        return array(
+            'title' => html_entity_decode(
+                get_the_title( $post->ID ),
+                ENT_QUOTES,
+                'UTF-8'
+            ),
+            'url'   => get_permalink( $post->ID ),
+            'image' => $image,
+            'date'  => get_post_meta( $post->ID, '_event_date', true ),
+        );
     }
 
 }

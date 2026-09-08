@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Epicurisme_Newsletter_Mailer {
 
-    public function render_template( $newsletter_posts ) {
+    public function render_template( $newsletter_posts, $event ) {
 
         ob_start();
 
@@ -20,11 +20,11 @@ class Epicurisme_Newsletter_Mailer {
     //     return $this->render_template( $newsletter_posts );
     // }
 
-    public function send_test( $email, $newsletter_posts ) {
+    public function send_test( $email, $newsletter_posts, $event ) {
 
         $subject = 'Le Club Epicurisme';
 
-        $html = $this->render_template( $newsletter_posts );
+        $html = $this->render_template( $newsletter_posts, $event );
 
         $headers = array(
             'Content-Type: text/html; charset=UTF-8',

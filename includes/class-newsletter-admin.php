@@ -75,11 +75,14 @@ class Epicurisme_Newsletter_Admin {
 
     $newsletter_posts = $posts_service->get_newsletter_posts( 5 );
 
+    $event = $posts_service->get_newsletter_event();
+
     $mailer = new Epicurisme_Newsletter_Mailer();
 
     $sent = $mailer->send_test(
         $email,
-        $newsletter_posts
+        $newsletter_posts, 
+        $event
     );
 
     $status = $sent
@@ -177,10 +180,11 @@ class Epicurisme_Newsletter_Admin {
         $posts_service = new Epicurisme_Newsletter_Posts();
 
         $newsletter_posts = $posts_service->get_newsletter_posts( 5 );
+        $event = $posts_service->get_newsletter_event();
 
         $mailer = new Epicurisme_Newsletter_Mailer();
 
-        $html = $mailer->render_template( $newsletter_posts );
+        $html = $mailer->render_template( $newsletter_posts, $event );
 
         $mailchimp = new Epicurisme_Mailchimp_Service();
 
