@@ -1,11 +1,13 @@
-<?php 
+<?php
 
-if(!defined('ABSPATH')){
+if (!defined('ABSPATH')) {
     exit;
 }
 
-class Epicurisme_Newsletter_Admin {
-    public function __construct() {
+class Epicurisme_Newsletter_Admin
+{
+    public function __construct()
+    {
         add_action(
             'admin_menu',
             array($this, 'register_admin_menu')
@@ -18,92 +20,101 @@ class Epicurisme_Newsletter_Admin {
 
         add_action(
             'admin_post_epicurisme_send_newsletter',
-            array( $this, 'handle_send_newsletter' )
+            array($this, 'handle_send_newsletter')
         );
 
         add_action(
             'admin_post_epicurisme_save_newsletter_settings',
-            array( $this, 'handle_save_newsletter_settings' )
+            array($this, 'handle_save_newsletter_settings')
         );
     }
 
-    public function register_admin_menu() {
+    public function register_admin_menu()
+    {
         add_menu_page(
             'Epicurisme Newsletter',
             'Newsletter',
             'manage_options',
             'epicurisme-newsletter',
-            array( $this, 'render_admin_page' ),
+            array($this, 'render_admin_page'),
             'dashicons-email-alt',
             30
         );
     }
 
-    public function render_admin_page(){
-         require EPICURISME_NEWSLETTER_PATH
-        . 'templates/admin/newsletter-page.php';
+    public function render_admin_page()
+    {
+
+        $posts_service = new Epicurisme_Newsletter_Posts();
+
+        $event = $posts_service->get_newsletter_event();
+
+        require EPICURISME_NEWSLETTER_PATH
+            . 'templates/admin/newsletter-page.php';
     }
 
-    public function handle_send_test_newsletter() {
+    public function handle_send_test_newsletter()
+    {
 
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( 'You are not allowed to perform this action.' );
-    }
+        if (! current_user_can('manage_options')) {
+            wp_die('You are not allowed to perform this action.');
+        }
 
-    check_admin_referer(
-        'epicurisme_send_test_newsletter',
-        'epicurisme_newsletter_nonce'
-    );
+        check_admin_referer(
+            'epicurisme_send_test_newsletter',
+            'epicurisme_newsletter_nonce'
+        );
 
-    $email = isset( $_POST['test_email'] )
-        ? sanitize_email( wp_unslash( $_POST['test_email'] ) )
-        : '';
+        $email = isset($_POST['test_email'])
+            ? sanitize_email(wp_unslash($_POST['test_email']))
+            : '';
 
-    if ( ! is_email( $email ) ) {
+        if (! is_email($email)) {
+            wp_safe_redirect(
+                add_query_arg(
+                    'newsletter_status',
+                    'invalid_email',
+                    admin_url('admin.php?page=epicurisme-newsletter')
+                )
+            );
+
+            exit;
+        }
+
+        $posts_service = new Epicurisme_Newsletter_Posts();
+
+        $newsletter_posts = $posts_service->get_newsletter_posts(5);
+
+        $event = $posts_service->get_newsletter_event();
+
+        $mailer = new Epicurisme_Newsletter_Mailer();
+
+        $sent = $mailer->send_test(
+            $email,
+            $newsletter_posts,
+            $event
+        );
+
+        $status = $sent
+            ? 'email_sent'
+            : 'email_failed';
+
         wp_safe_redirect(
             add_query_arg(
                 'newsletter_status',
-                'invalid_email',
-                admin_url( 'admin.php?page=epicurisme-newsletter' )
+                $status,
+                admin_url('admin.php?page=epicurisme-newsletter')
             )
         );
 
         exit;
     }
 
-    $posts_service = new Epicurisme_Newsletter_Posts();
+    public function handle_save_newsletter_settings()
+    {
 
-    $newsletter_posts = $posts_service->get_newsletter_posts( 5 );
-
-    $event = $posts_service->get_newsletter_event();
-
-    $mailer = new Epicurisme_Newsletter_Mailer();
-
-    $sent = $mailer->send_test(
-        $email,
-        $newsletter_posts, 
-        $event
-    );
-
-    $status = $sent
-    ? 'email_sent'
-    : 'email_failed';
-
-    wp_safe_redirect(
-        add_query_arg(
-            'newsletter_status',
-            $status,
-            admin_url( 'admin.php?page=epicurisme-newsletter' )
-        )
-    );
-
-        exit;
-    }
-
-    public function handle_save_newsletter_settings() {
-
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You are not allowed to perform this action.' );
+        if (! current_user_can('manage_options')) {
+            wp_die('You are not allowed to perform this action.');
         }
 
         check_admin_referer(
@@ -111,27 +122,27 @@ class Epicurisme_Newsletter_Admin {
             'epicurisme_newsletter_settings_nonce'
         );
 
-        $title = isset( $_POST['newsletter_title'] )
+        $title = isset($_POST['newsletter_title'])
             ? sanitize_text_field(
-                wp_unslash( $_POST['newsletter_title'] )
+                wp_unslash($_POST['newsletter_title'])
             )
             : '';
 
-        $subtitle = isset( $_POST['newsletter_subtitle'] )
+        $subtitle = isset($_POST['newsletter_subtitle'])
             ? sanitize_text_field(
-                wp_unslash( $_POST['newsletter_subtitle'] )
+                wp_unslash($_POST['newsletter_subtitle'])
             )
             : '';
 
-        $intro_text = isset( $_POST['newsletter_intro_text'] )
+        $intro_text = isset($_POST['newsletter_intro_text'])
             ? sanitize_textarea_field(
-                wp_unslash( $_POST['newsletter_intro_text'] )
+                wp_unslash($_POST['newsletter_intro_text'])
             )
             : '';
 
-        $instagram_url = isset( $_POST['newsletter_instagram_url'] )
+        $instagram_url = isset($_POST['newsletter_instagram_url'])
             ? esc_url_raw(
-                wp_unslash( $_POST['newsletter_instagram_url'] )
+                wp_unslash($_POST['newsletter_instagram_url'])
             )
             : '';
 
@@ -159,17 +170,18 @@ class Epicurisme_Newsletter_Admin {
             add_query_arg(
                 'newsletter_status',
                 'settings_saved',
-                admin_url( 'admin.php?page=epicurisme-newsletter' )
+                admin_url('admin.php?page=epicurisme-newsletter')
             )
         );
 
         exit;
     }
 
-    public function handle_send_newsletter() {
+    public function handle_send_newsletter()
+    {
 
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'You are not allowed to perform this action.' );
+        if (! current_user_can('manage_options')) {
+            wp_die('You are not allowed to perform this action.');
         }
 
         check_admin_referer(
@@ -179,12 +191,17 @@ class Epicurisme_Newsletter_Admin {
 
         $posts_service = new Epicurisme_Newsletter_Posts();
 
-        $newsletter_posts = $posts_service->get_newsletter_posts( 5 );
-        $event = $posts_service->get_newsletter_event();
+        $newsletter_posts = $posts_service->get_newsletter_posts(5);
+
+        $include_event = isset($_POST['include_event']);
+
+        $event = $include_event
+            ? $posts_service->get_newsletter_event()
+            : array();
 
         $mailer = new Epicurisme_Newsletter_Mailer();
 
-        $html = $mailer->render_template( $newsletter_posts, $event );
+        $html = $mailer->render_template($newsletter_posts, $event);
 
         $mailchimp = new Epicurisme_Mailchimp_Service();
 
@@ -193,7 +210,7 @@ class Epicurisme_Newsletter_Admin {
             'Découvrez les dernières actualités Epicurisme Mag.'
         );
 
-        if ( is_wp_error( $campaign ) ) {
+        if (is_wp_error($campaign)) {
             wp_die(
                 esc_html(
                     $campaign->get_error_message()
@@ -203,8 +220,8 @@ class Epicurisme_Newsletter_Admin {
 
         $campaign_id = $campaign['id'] ?? '';
 
-        if ( empty( $campaign_id ) ) {
-            wp_die( 'Mailchimp campaign ID is missing.' );
+        if (empty($campaign_id)) {
+            wp_die('Mailchimp campaign ID is missing.');
         }
 
         $content = $mailchimp->set_campaign_content(
@@ -212,7 +229,7 @@ class Epicurisme_Newsletter_Admin {
             $html
         );
 
-        if ( is_wp_error( $content ) ) {
+        if (is_wp_error($content)) {
             wp_die(
                 esc_html(
                     $content->get_error_message()
@@ -220,9 +237,9 @@ class Epicurisme_Newsletter_Admin {
             );
         }
 
-        $send = $mailchimp->send_campaign( $campaign_id );
+        $send = $mailchimp->send_campaign($campaign_id);
 
-        if ( is_wp_error( $send ) ) {
+        if (is_wp_error($send)) {
             wp_die(
                 esc_html(
                     $send->get_error_message()
@@ -234,9 +251,9 @@ class Epicurisme_Newsletter_Admin {
             add_query_arg(
                 array(
                     'newsletter_status' => 'campaign_sent',
-                    'campaign_id'       => sanitize_text_field( $campaign_id ),
+                    'campaign_id'       => sanitize_text_field($campaign_id),
                 ),
-                admin_url( 'admin.php?page=epicurisme-newsletter' )
+                admin_url('admin.php?page=epicurisme-newsletter')
             )
         );
 
