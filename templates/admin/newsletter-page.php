@@ -4,6 +4,9 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+/** @var WP_Post[] $latest_articles */
+/** @var array|null $event */
+
 $title = get_option(
     'epicurisme_newsletter_title',
     'Le Club Epicurisme'
@@ -210,12 +213,32 @@ $status = isset($_GET['newsletter_status'])
             </tr>
 
             <tr>
-                <th scope="row">
-                    Articles
-                </th>
+                <th scope="row">Articles</th>
 
                 <td>
-                    Latest 5 published articles
+                    <fieldset id="newsletter-articles">
+
+                        <?php foreach ($latest_articles as $index => $article) : ?>
+                            <label style="display:block; margin-bottom:12px;">
+                                <input
+                                    type="checkbox"
+                                    name="newsletter_articles[]"
+                                    value="<?php echo esc_attr($article->ID); ?>"
+                                    class="newsletter-article-checkbox"
+                                    <?php checked($index < 5); ?>>
+
+                                <?php echo esc_html(get_the_title($article->ID)); ?>
+                            </label>
+                        <?php endforeach; ?>
+
+                    </fieldset>
+
+                    <p class="description">
+                        Select up to 5 articles.
+                        <strong>
+                            <span id="newsletter-article-count">5</span>/5
+                        </strong>
+                    </p>
                 </td>
             </tr>
 
@@ -275,17 +298,27 @@ $status = isset($_GET['newsletter_status'])
                 </td>
             </tr>
         </table>
-        <?php
-        submit_button(
-            'Send newsletter',
-            'primary',
-            'submit',
-            false,
-            array(
-                'onclick' => "return confirm('Envoyer cette newsletter à tous les abonnés Mailchimp ?');",
-            )
-        );
-        ?>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:20px;">
+
+            <button
+                type="submit"
+                name="newsletter_preview"
+                value="1"
+                id="newsletter-preview-button"
+                class="button button-secondary"
+                formtarget="_blank">
+                Preview newsletter
+            </button>
+
+            <button
+                type="submit"
+                id="newsletter-send-button"
+                class="button button-primary"
+                onclick="return confirm('Envoyer cette newsletter à tous les abonnés Mailchimp ?');">
+                Send newsletter
+            </button>
+
+        </div>
     </form>
 
     <hr>
@@ -328,4 +361,45 @@ $status = isset($_GET['newsletter_status'])
 
             <?php submit_button('Send test email'); ?>
         </form> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = [
+                ...document.querySelectorAll('.newsletter-article-checkbox')
+            ];
+
+            const counter = document.getElementById('newsletter-article-count');
+
+            const previewButton = document.getElementById(
+                'newsletter-preview-button'
+            );
+
+            const sendButton = document.getElementById(
+                'newsletter-send-button'
+            );
+
+            const updateSelection = () => {
+                const selectedCount = checkboxes.filter(
+                    checkbox => checkbox.checked
+                ).length;
+
+                counter.textContent = selectedCount;
+
+                checkboxes.forEach(checkbox => {
+                    checkbox.disabled = !checkbox.checked && selectedCount >= 5;
+                });
+
+                const noArticlesSelected = selectedCount === 0;
+
+                previewButton.disabled = noArticlesSelected;
+                sendButton.disabled = noArticlesSelected;
+            };
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelection);
+            });
+
+            updateSelection();
+        });
+    </script>
 </div>

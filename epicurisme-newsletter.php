@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Epicurisme Newsletter
  * Description: Newsletter management for Epicurisme Mag.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Oleksandr Holikov
  * Text Domain: epicurisme-newsletter
  */

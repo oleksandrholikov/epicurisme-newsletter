@@ -44,8 +44,9 @@ class Epicurisme_Newsletter_Admin
 
     public function render_admin_page()
     {
-
         $posts_service = new Epicurisme_Newsletter_Posts();
+
+        $latest_articles = $posts_service->get_latest_posts(10)->posts;
 
         $event = $posts_service->get_newsletter_event();
 
@@ -191,7 +192,29 @@ class Epicurisme_Newsletter_Admin
 
         $posts_service = new Epicurisme_Newsletter_Posts();
 
-        $newsletter_posts = $posts_service->get_newsletter_posts(5);
+        $article_ids = isset($_POST['newsletter_articles'])
+            && is_array($_POST['newsletter_articles'])
+            ? array_map(
+                'absint',
+                wp_unslash($_POST['newsletter_articles'])
+            )
+            : array();
+
+        if (
+            count($article_ids) < 1 ||
+            count($article_ids) > 5 ||
+            count(array_unique($article_ids)) !== count($article_ids)
+        ) {
+            wp_die('Please select between 1 and 5 unique articles.');
+        }
+
+        $newsletter_posts = $posts_service->get_newsletter_posts_by_ids(
+            $article_ids
+        );
+
+        if (count($newsletter_posts) !== count($article_ids)) {
+            wp_die('Invalid article selection. Please reload the page.');
+        }
 
         $include_event = isset($_POST['include_event']);
 
@@ -202,6 +225,18 @@ class Epicurisme_Newsletter_Admin
         $mailer = new Epicurisme_Newsletter_Mailer();
 
         $html = $mailer->render_template($newsletter_posts, $event);
+
+        if (isset($_POST['newsletter_preview'])) {
+            nocache_headers();
+
+            header(
+                'Content-Type: text/html; charset=' .
+                    get_bloginfo('charset')
+            );
+
+            echo $html;
+            exit;
+        }
 
         $mailchimp = new Epicurisme_Mailchimp_Service();
 
