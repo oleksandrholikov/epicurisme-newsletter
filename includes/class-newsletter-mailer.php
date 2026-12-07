@@ -1,13 +1,16 @@
 <?php
 
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
     exit;
 }
 
-class Epicurisme_Newsletter_Mailer {
-
-    public function render_template( $newsletter_posts, $event ) {
-
+class Epicurisme_Newsletter_Mailer
+{
+    public function render_template(
+        $newsletter_posts,
+        $event,
+        $newsletter_hotels = array()
+    ) {
         ob_start();
 
         require EPICURISME_NEWSLETTER_PATH
@@ -16,15 +19,19 @@ class Epicurisme_Newsletter_Mailer {
         return ob_get_clean();
     }
 
-    // public function get_html( $newsletter_posts ) {
-    //     return $this->render_template( $newsletter_posts );
-    // }
-
-    public function send_test( $email, $newsletter_posts, $event ) {
-
+    public function send_test(
+        $email,
+        $newsletter_posts,
+        $event,
+        $newsletter_hotels = array()
+    ) {
         $subject = 'Le Club Epicurisme';
 
-        $html = $this->render_template( $newsletter_posts, $event );
+        $html = $this->render_template(
+            $newsletter_posts,
+            $event,
+            $newsletter_hotels
+        );
 
         $headers = array(
             'Content-Type: text/html; charset=UTF-8',

@@ -48,6 +48,10 @@ class Epicurisme_Newsletter_Admin
 
         $latest_articles = $posts_service->get_latest_posts(10)->posts;
 
+        $latest_hotels = post_type_exists('hotel')
+            ? $posts_service->get_latest_hotels(5)->posts
+            : [];
+
         $event = $posts_service->get_newsletter_event();
 
         require EPICURISME_NEWSLETTER_PATH
@@ -192,6 +196,7 @@ class Epicurisme_Newsletter_Admin
 
         $posts_service = new Epicurisme_Newsletter_Posts();
 
+        // Selected articles
         $article_ids = isset($_POST['newsletter_articles'])
             && is_array($_POST['newsletter_articles'])
             ? array_map(
@@ -200,20 +205,44 @@ class Epicurisme_Newsletter_Admin
             )
             : array();
 
+        // Selected hotels
+        $hotel_ids = isset($_POST['newsletter_hotels'])
+            && is_array($_POST['newsletter_hotels'])
+            ? array_map(
+                'absint',
+                wp_unslash($_POST['newsletter_hotels'])
+            )
+            : array();
+
+        // Shared selection limit
+        $total_selected = count($article_ids) + count($hotel_ids);
+
         if (
-            count($article_ids) < 1 ||
-            count($article_ids) > 5 ||
-            count(array_unique($article_ids)) !== count($article_ids)
+            $total_selected < 1 ||
+            $total_selected > 6 ||
+            count($hotel_ids) > 5 ||
+            count(array_unique($article_ids)) !== count($article_ids) ||
+            count(array_unique($hotel_ids)) !== count($hotel_ids)
         ) {
-            wp_die('Please select between 1 and 5 unique articles.');
+            wp_die('Please select between 1 and 6 unique articles and hotels in total.');
         }
 
+        // Prepare articles
         $newsletter_posts = $posts_service->get_newsletter_posts_by_ids(
             $article_ids
         );
 
         if (count($newsletter_posts) !== count($article_ids)) {
             wp_die('Invalid article selection. Please reload the page.');
+        }
+
+        // Prepare hotels
+        $newsletter_hotels = $posts_service->get_newsletter_hotels_by_ids(
+            $hotel_ids
+        );
+
+        if (count($newsletter_hotels) !== count($hotel_ids)) {
+            wp_die('Invalid hotel selection. Please reload the page.');
         }
 
         $include_event = isset($_POST['include_event']);
@@ -224,7 +253,11 @@ class Epicurisme_Newsletter_Admin
 
         $mailer = new Epicurisme_Newsletter_Mailer();
 
-        $html = $mailer->render_template($newsletter_posts, $event);
+        $html = $mailer->render_template(
+            $newsletter_posts,
+            $event,
+            $newsletter_hotels
+        );
 
         if (isset($_POST['newsletter_preview'])) {
             nocache_headers();
@@ -240,9 +273,22 @@ class Epicurisme_Newsletter_Admin
 
         $mailchimp = new Epicurisme_Mailchimp_Service();
 
+        $campaign_title = 'Epicurisme Mag — Les derniers articles';
+        $campaign_preview = 'Découvrez les dernières actualités Epicurisme Mag.';
+
+        if (!empty($newsletter_hotels)) {
+            if (!empty($newsletter_posts)) {
+                $campaign_title = 'Epicurisme Mag — Articles et Guide des hôtels';
+                $campaign_preview = 'Découvrez nos derniers articles et notre sélection d’hôtels.';
+            } else {
+                $campaign_title = 'Epicurisme Mag — Le Guide des hôtels';
+                $campaign_preview = 'Découvrez notre sélection d’hôtels.';
+            }
+        }
+
         $campaign = $mailchimp->create_campaign(
-            'Epicurisme Mag — Les derniers articles',
-            'Découvrez les dernières actualités Epicurisme Mag.'
+            $campaign_title,
+            $campaign_preview
         );
 
         if (is_wp_error($campaign)) {

@@ -6,6 +6,7 @@ if (! defined('ABSPATH')) {
 
 /** @var WP_Post[] $latest_articles */
 /** @var array|null $event */
+/** @var WP_Post[] $latest_hotels  */
 
 $title = get_option(
     'epicurisme_newsletter_title',
@@ -234,13 +235,50 @@ $status = isset($_GET['newsletter_status'])
                     </fieldset>
 
                     <p class="description">
-                        Select up to 5 articles.
+                        <?php if (!empty($latest_hotels)) : ?>
+                            Select up to 6 articles and hotels in total.
+                        <?php else : ?>
+                            Select up to 6 articles.
+                        <?php endif; ?>
+
                         <strong>
-                            <span id="newsletter-article-count">5</span>/5
+                            <span id="newsletter-article-count">0</span>/6
                         </strong>
                     </p>
                 </td>
             </tr>
+
+            <?php if (!empty($latest_hotels)) : ?>
+
+                <tr>
+                    <th scope="row">Guide des hôtels</th>
+
+                    <td>
+                        <fieldset id="newsletter-hotels">
+
+                            <?php foreach ($latest_hotels as $hotel) : ?>
+
+                                <label style="display:block; margin-bottom:12px;">
+                                    <input
+                                        type="checkbox"
+                                        name="newsletter_hotels[]"
+                                        value="<?php echo esc_attr($hotel->ID); ?>"
+                                        class="newsletter-hotel-checkbox">
+
+                                    <?php echo esc_html(get_the_title($hotel->ID)); ?>
+                                </label>
+
+                            <?php endforeach; ?>
+
+                        </fieldset>
+
+                        <p class="description">
+                            Hotels and articles share the same selection limit.
+                        </p>
+                    </td>
+                </tr>
+
+            <?php endif; ?>
 
             <tr>
                 <th scope="row">
@@ -364,11 +402,18 @@ $status = isset($_GET['newsletter_status'])
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            const MAX_SELECTION = 6;
+
             const checkboxes = [
-                ...document.querySelectorAll('.newsletter-article-checkbox')
+                ...document.querySelectorAll(
+                    '.newsletter-article-checkbox, .newsletter-hotel-checkbox'
+                )
             ];
 
-            const counter = document.getElementById('newsletter-article-count');
+            const counter = document.getElementById(
+                'newsletter-article-count'
+            );
 
             const previewButton = document.getElementById(
                 'newsletter-preview-button'
@@ -379,6 +424,7 @@ $status = isset($_GET['newsletter_status'])
             );
 
             const updateSelection = () => {
+
                 const selectedCount = checkboxes.filter(
                     checkbox => checkbox.checked
                 ).length;
@@ -386,13 +432,14 @@ $status = isset($_GET['newsletter_status'])
                 counter.textContent = selectedCount;
 
                 checkboxes.forEach(checkbox => {
-                    checkbox.disabled = !checkbox.checked && selectedCount >= 5;
+                    checkbox.disabled = !checkbox.checked &&
+                        selectedCount >= MAX_SELECTION;
                 });
 
-                const noArticlesSelected = selectedCount === 0;
+                const noContentSelected = selectedCount === 0;
 
-                previewButton.disabled = noArticlesSelected;
-                sendButton.disabled = noArticlesSelected;
+                previewButton.disabled = noContentSelected;
+                sendButton.disabled = noContentSelected;
             };
 
             checkboxes.forEach(checkbox => {

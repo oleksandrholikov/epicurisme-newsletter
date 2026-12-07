@@ -4,7 +4,13 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-if (empty($newsletter_posts) || ! is_array($newsletter_posts)) {
+$newsletter_posts = $newsletter_posts ?? [];
+$newsletter_hotels = $newsletter_hotels ?? [];
+
+if (
+    empty($newsletter_posts) &&
+    empty($newsletter_hotels)
+) {
     return;
 }
 
@@ -176,16 +182,16 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                             </table>
                         </td>
                     </tr>
-
-                    <!-- SECTION TITLE -->
-                    <tr>
-                        <td
-                            align="center"
-                            style="
+                    <?php if (!empty($newsletter_posts)) : ?>
+                        <!-- SECTION TITLE -->
+                        <tr>
+                            <td
+                                align="center"
+                                style="
                             padding: 0 24px 32px;
                         ">
-                            <h2
-                                style="
+                                <h2
+                                    style="
                                 margin: 0;
                                 font-size: 20px;
                                 line-height: 1.3;
@@ -194,48 +200,49 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                                 text-transform: uppercase;
                                 color: #111111;
                             ">
-                                Les derniers articles
-                            </h2>
-                        </td>
-                    </tr>
+                                    Les derniers articles
+                                </h2>
+                            </td>
+                        </tr>
 
-                    <!-- ARTICLES -->
-                    <?php foreach ($newsletter_posts as $post) : ?>
 
-                        <tr>
-                            <td
-                                style="
+                        <!-- ARTICLES -->
+                        <?php foreach ($newsletter_posts as $post) : ?>
+
+                            <tr>
+                                <td
+                                    style="
                                 padding: 0 24px 40px;
                             ">
 
-                                <table
-                                    role="presentation"
-                                    width="100%"
-                                    cellpadding="0"
-                                    cellspacing="0"
-                                    border="0"
-                                    style="
+                                    <table
+                                        role="presentation"
+                                        width="100%"
+                                        cellpadding="0"
+                                        cellspacing="0"
+                                        border="0"
+                                        style="
                                     width: 100%;
                                     border-collapse: collapse;
                                 ">
 
-                                    <!-- IMAGE -->
-                                    <tr>
-                                        <td
-                                            style="
+                                        <!-- IMAGE -->
+                                        <tr>
+                                            <td
+                                                style="
                                             padding: 0;
                                         ">
-                                            <a
-                                                href="<?php echo esc_url($post['url']); ?>"
-                                                style="
+                                                <a
+                                                    href="<?php echo esc_url($post['url']); ?>"
+                                                    style="
                                                 display: block;
                                                 text-decoration: none;
                                             ">
-                                                <img
-                                                    src="<?php echo esc_url($post['image']); ?>"
-                                                    alt="<?php echo esc_attr($post['title']); ?>"
-                                                    width="552"
-                                                    style="
+                                                    <img
+                                                        src="<?php echo esc_url($post['image']); ?>"
+                                                        alt="<?php echo esc_attr($post['title']); ?>"
+                                                        width="552"
+                                                        style="
                                                     width: 100%;
                                                     max-width: 552px;
                                                     height: auto;
@@ -244,19 +251,19 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                                                     outline: none;
                                                     text-decoration: none;
                                                 ">
-                                            </a>
-                                        </td>
-                                    </tr>
+                                                </a>
+                                            </td>
+                                        </tr>
 
-                                    <!-- CATEGORY -->
-                                    <?php if (! empty($post['category'])) : ?>
-                                        <tr>
-                                            <td
-                                                style="
+                                        <!-- CATEGORY -->
+                                        <?php if (! empty($post['category'])) : ?>
+                                            <tr>
+                                                <td
+                                                    style="
                                                 padding: 16px 0 8px;
                                             ">
-                                                <span
-                                                    style="
+                                                    <span
+                                                        style="
                                                     display: inline-block;
                                                     padding: 4px 8px;
                                                     background-color: #111111;
@@ -267,20 +274,20 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                                                     letter-spacing: 0.12em;
                                                     text-transform: uppercase;
                                                 ">
-                                                    <?php echo esc_html($post['category']); ?>
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    <?php endif; ?>
+                                                        <?php echo esc_html($post['category']); ?>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        <?php endif; ?>
 
-                                    <!-- TITLE -->
-                                    <tr>
-                                        <td
-                                            style="
+                                        <!-- TITLE -->
+                                        <tr>
+                                            <td
+                                                style="
                                             padding: 4px 0 20px;
                                         ">
-                                            <h3
-                                                style="
+                                                <h3
+                                                    style="
                                                 margin: 0;
                                                 font-family: Georgia, 'Times New Roman', serif;
                                                 font-size: 26px;
@@ -288,41 +295,41 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                                                 font-weight: 700;
                                                 color: #111111;
                                             ">
-                                                <a
-                                                    href="<?php echo esc_url($post['url']); ?>"
-                                                    style="
+                                                    <a
+                                                        href="<?php echo esc_url($post['url']); ?>"
+                                                        style="
                                                     color: #111111;
                                                     text-decoration: none;
                                                 ">
-                                                    <?php echo esc_html($post['title']); ?>
-                                                </a>
-                                            </h3>
-                                        </td>
-                                    </tr>
+                                                        <?php echo esc_html($post['title']); ?>
+                                                    </a>
+                                                </h3>
+                                            </td>
+                                        </tr>
 
-                                    <!-- BUTTON -->
-                                    <tr>
-                                        <td
-                                            style="
+                                        <!-- BUTTON -->
+                                        <tr>
+                                            <td
+                                                style="
                                             padding: 0 0 8px;
                                         ">
-                                            <table
-                                                role="presentation"
-                                                cellpadding="0"
-                                                cellspacing="0"
-                                                border="0"
-                                                style="
+                                                <table
+                                                    role="presentation"
+                                                    cellpadding="0"
+                                                    cellspacing="0"
+                                                    border="0"
+                                                    style="
                                                 border-collapse: collapse;
                                             ">
-                                                <tr>
-                                                    <td
-                                                        bgcolor="#111111"
-                                                        style="
+                                                    <tr>
+                                                        <td
+                                                            bgcolor="#111111"
+                                                            style="
                                                         background-color: #111111;
                                                     ">
-                                                        <a
-                                                            href="<?php echo esc_url($post['url']); ?>"
-                                                            style="
+                                                            <a
+                                                                href="<?php echo esc_url($post['url']); ?>"
+                                                                style="
                                                             display: inline-block;
                                                             padding: 12px 18px;
                                                             color: #ffffff;
@@ -333,51 +340,286 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                                                             text-transform: uppercase;
                                                             text-decoration: none;
                                                         ">
-                                                            Lire l’article →
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                    </tr>
+                                                                Lire l’article →
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
 
-                                    <!-- SEPARATOR -->
-                                    <tr>
-                                        <td
-                                            style="
+                                        <!-- SEPARATOR -->
+                                        <tr>
+                                            <td
+                                                style="
                                             padding-top: 32px;
                                         ">
-                                            <table
-                                                role="presentation"
-                                                width="100%"
-                                                cellpadding="0"
-                                                cellspacing="0"
-                                                border="0"
-                                                style="
+                                                <table
+                                                    role="presentation"
+                                                    width="100%"
+                                                    cellpadding="0"
+                                                    cellspacing="0"
+                                                    border="0"
+                                                    style="
                                                 width: 100%;
                                                 border-collapse: collapse;
                                             ">
-                                                <tr>
-                                                    <td
-                                                        style="
+                                                    <tr>
+                                                        <td
+                                                            style="
                                                         height: 1px;
                                                         background-color: #e5e5e5;
                                                         font-size: 0;
                                                         line-height: 0;
                                                     ">
-                                                        &nbsp;
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </td>
-                                    </tr>
+                                                            &nbsp;
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
 
-                                </table>
+                                    </table>
 
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
+                    <!-- HOTELS -->
+                    <?php if (!empty($newsletter_hotels)) : ?>
+
+                        <?php if (!empty($newsletter_posts)) : ?>
+                            <!-- ACCENT LINE -->
+                            <tr>
+                                <td align="center" style="padding: 0 24px 36px;">
+                                    <table
+                                        role="presentation"
+                                        width="90"
+                                        cellpadding="0"
+                                        cellspacing="0"
+                                        border="0"
+                                        style="width: 90px; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="
+                        height: 2px;
+                        background-color: #de9366;
+                        font-size: 0;
+                        line-height: 0;
+                    ">
+                                                &nbsp;
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        <?php endif; ?>
+
+                        <!-- SECTION TITLE -->
+                        <tr>
+                            <td align="center" style="padding: 0 24px 32px;">
+                                <h2 style="
+                margin: 0;
+                font-size: 20px;
+                line-height: 1.3;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #111111;
+            ">
+                                    <a
+                                        href="<?php echo esc_url(get_post_type_archive_link('hotel')); ?>"
+                                        style="
+                        color: #111111;
+                        text-decoration: none;
+                    ">
+                                        Le Guide des hôtels
+                                    </a>
+                                </h2>
                             </td>
                         </tr>
 
-                    <?php endforeach; ?>
+                        <?php foreach ($newsletter_hotels as $hotel) : ?>
+
+                            <tr>
+                                <td style="padding: 0 24px 40px;">
+
+                                    <table
+                                        role="presentation"
+                                        width="100%"
+                                        cellpadding="0"
+                                        cellspacing="0"
+                                        border="0"
+                                        style="
+                        width: 100%;
+                        border-collapse: collapse;
+                    ">
+
+                                        <!-- IMAGE -->
+                                        <?php if (!empty($hotel['image'])) : ?>
+                                            <tr>
+                                                <td style="padding: 0;">
+                                                    <a
+                                                        href="<?php echo esc_url($hotel['url']); ?>"
+                                                        style="
+                                        display: block;
+                                        text-decoration: none;
+                                    ">
+                                                        <img
+                                                            src="<?php echo esc_url($hotel['image']); ?>"
+                                                            alt="<?php echo esc_attr($hotel['title']); ?>"
+                                                            width="552"
+                                                            style="
+                                            width: 100%;
+                                            max-width: 552px;
+                                            height: auto;
+                                            display: block;
+                                            border: 0;
+                                            outline: none;
+                                            text-decoration: none;
+                                        ">
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php endif; ?>
+
+                                        <!-- TITLE -->
+                                        <tr>
+                                            <td style="padding: 16px 0 8px;">
+                                                <h3 style="
+                                margin: 0;
+                                font-family: Georgia, 'Times New Roman', serif;
+                                font-size: 26px;
+                                line-height: 1.25;
+                                font-weight: 700;
+                                text-transform: uppercase;
+                                color: #111111;
+                            ">
+                                                    <a
+                                                        href="<?php echo esc_url($hotel['url']); ?>"
+                                                        style="
+                                        color: #111111;
+                                        text-decoration: none;
+                                    ">
+                                                        <?php echo esc_html($hotel['title']); ?>
+                                                    </a>
+                                                </h3>
+                                            </td>
+                                        </tr>
+
+                                        <!-- LOCATION -->
+                                        <?php if (!empty($hotel['location'])) : ?>
+                                            <tr>
+                                                <td style="
+                                padding: 0 0 12px;
+                                font-size: 15px;
+                                line-height: 1.6;
+                                color: #555555;
+                            ">
+                                                    <?php echo esc_html($hotel['location']); ?>
+                                                </td>
+                                            </tr>
+                                        <?php endif; ?>
+
+                                        <!-- RATING -->
+                                        <?php if (!empty($hotel['rating']) && (float) $hotel['rating'] > 0) : ?>
+                                            <tr>
+                                                <td style="
+                                padding: 0 0 20px;
+                                font-size: 18px;
+                                line-height: 1.4;
+                                font-weight: 700;
+                                color: #111111;
+                            ">
+                                                    <span style="
+                                    color: #de9366;
+                                    font-size: 22px;
+                                ">
+                                                        &#9733;
+                                                    </span>
+
+                                                    <?php echo esc_html(
+                                                        number_format(
+                                                            (float) $hotel['rating'],
+                                                            1,
+                                                            ',',
+                                                            ''
+                                                        )
+                                                    ); ?>/5
+                                                </td>
+                                            </tr>
+                                        <?php endif; ?>
+
+                                        <!-- BUTTON -->
+                                        <tr>
+                                            <td style="padding: 8px 0 8px;">
+                                                <table
+                                                    role="presentation"
+                                                    cellpadding="0"
+                                                    cellspacing="0"
+                                                    border="0"
+                                                    style="border-collapse: collapse;">
+                                                    <tr>
+                                                        <td
+                                                            bgcolor="#111111"
+                                                            style="background-color: #111111;">
+                                                            <a
+                                                                href="<?php echo esc_url($hotel['url']); ?>"
+                                                                style="
+                                                display: inline-block;
+                                                padding: 12px 18px;
+                                                color: #ffffff;
+                                                font-size: 13px;
+                                                line-height: 1;
+                                                font-weight: 700;
+                                                letter-spacing: 0.08em;
+                                                text-transform: uppercase;
+                                                text-decoration: none;
+                                            ">
+                                                                Lire l’article →
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+
+                                        <!-- SEPARATOR -->
+                                        <tr>
+                                            <td style="padding-top: 32px;">
+                                                <table
+                                                    role="presentation"
+                                                    width="100%"
+                                                    cellpadding="0"
+                                                    cellspacing="0"
+                                                    border="0"
+                                                    style="
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                ">
+                                                    <tr>
+                                                        <td style="
+                                        height: 1px;
+                                        background-color: #e5e5e5;
+                                        font-size: 0;
+                                        line-height: 0;
+                                    ">
+                                                            &nbsp;
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php endif; ?>
 
                     <?php if (! empty($event)) : ?>
                         <!-- ACCENT LINE -->
