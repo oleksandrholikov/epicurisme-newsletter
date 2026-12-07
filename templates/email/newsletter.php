@@ -151,6 +151,104 @@ $instagram_icon = EPICURISME_NEWSLETTER_URL
                         </tr>
                     <?php endif; ?>
 
+                    <?php if (!empty($include_magazine)) : ?>
+
+                        <!-- TOME 2 - TEMPORARY NEWSLETTER BLOCK -->
+                        <tr>
+                            <td align="center" style="padding: 0 32px 40px;">
+
+                                <h2 style="
+            margin: 0 0 24px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 28px;
+            line-height: 1.3;
+            font-weight: 700;
+            color: #111111;
+        ">
+                                    Un petit cadeau avant Noël… 🎁
+                                </h2>
+
+                                <p style="
+            margin: 0 0 24px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555555;
+        ">
+                                    Parce que le plaisir de la découverte se partage,
+                                    nous avons le plaisir de vous offrir le dernier
+                                    numéro d’Epicurisme Mag – Tome 2, en version numérique.
+                                </p>
+
+                                <a href="https://drive.google.com/file/d/1u8Dcgq5_KPLwQGL77apdskR_ZS9-7BUR/view"
+                                    style="display: block; text-decoration: none;">
+                                    <img
+                                        src="<?php echo esc_url(EPICURISME_NEWSLETTER_URL . 'assets/images/maquette-Tom2.webp'); ?>"
+                                        alt="Epicurisme Mag - Tome 2"
+                                        width="380"
+                                        style="
+        display: block;
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        border: 0;
+        margin: 0 auto 24px;
+    ">
+                                </a>
+
+                                <p style="
+            margin: 0 0 16px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 700;
+            color: #111111;
+        ">
+                                    Le City Guide des épicuriens à découvrir sans attendre !
+                                </p>
+
+                                <p style="
+            margin: 0 0 28px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555555;
+        ">
+                                    Accédez gratuitement à votre cadeau en cliquant
+                                    sur le lien ci-dessous.
+                                </p>
+
+                                <table role="presentation"
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    border="0"
+                                    style="border-collapse: collapse;">
+                                    <tr>
+                                        <td bgcolor="#111111"
+                                            align="center"
+                                            style="background-color: #111111;">
+                                            <a href="https://drive.google.com/file/d/1u8Dcgq5_KPLwQGL77apdskR_ZS9-7BUR/view"
+                                                style="
+                           display: inline-block;
+                           padding: 15px 24px;
+                           color: #ffffff;
+                           font-family: Arial, Helvetica, sans-serif;
+                           font-size: 13px;
+                           line-height: 1.3;
+                           font-weight: 700;
+                           letter-spacing: 0.08em;
+                           text-transform: uppercase;
+                           text-decoration: none;
+                       ">
+                                                Découvrir le Tome 2 →
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                            </td>
+                        </tr>
+                        <!-- END TOME 2 -->
+                    <?php endif; ?>
+                    
                     <!-- ACCENT LINE -->
                     <tr>
                         <td

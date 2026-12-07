@@ -247,6 +247,8 @@ class Epicurisme_Newsletter_Admin
 
         $include_event = isset($_POST['include_event']);
 
+        $include_magazine = isset($_POST['include_magazine']);
+
         $event = $include_event
             ? $posts_service->get_newsletter_event()
             : array();
@@ -256,7 +258,8 @@ class Epicurisme_Newsletter_Admin
         $html = $mailer->render_template(
             $newsletter_posts,
             $event,
-            $newsletter_hotels
+            $newsletter_hotels,
+            $include_magazine
         );
 
         if (isset($_POST['newsletter_preview'])) {

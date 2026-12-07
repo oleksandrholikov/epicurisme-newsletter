@@ -327,6 +327,28 @@ $status = isset($_GET['newsletter_status'])
 
             <tr>
                 <th scope="row">
+                    Magazine
+                </th>
+
+                <td>
+                    <label for="include_magazine">
+                        <input
+                            type="checkbox"
+                            id="include_magazine"
+                            name="include_magazine"
+                            value="1">
+
+                        Include Tome 2 – Christmas gift
+                    </label>
+
+                    <p class="description">
+                        Display the magazine gift block in the newsletter.
+                    </p>
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">
                     From
                 </th>
 

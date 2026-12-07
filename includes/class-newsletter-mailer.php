@@ -9,7 +9,8 @@ class Epicurisme_Newsletter_Mailer
     public function render_template(
         $newsletter_posts,
         $event,
-        $newsletter_hotels = array()
+        $newsletter_hotels = array(),
+        $include_magazine = false
     ) {
         ob_start();
 
@@ -23,14 +24,16 @@ class Epicurisme_Newsletter_Mailer
         $email,
         $newsletter_posts,
         $event,
-        $newsletter_hotels = array()
+        $newsletter_hotels = array(),
+        $include_magazine = false
     ) {
         $subject = 'Le Club Epicurisme';
 
         $html = $this->render_template(
             $newsletter_posts,
             $event,
-            $newsletter_hotels
+            $newsletter_hotels,
+            $include_magazine
         );
 
         $headers = array(
